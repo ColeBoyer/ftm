@@ -19,4 +19,10 @@ if __name__ == "__main__":
 
 """
 
+ Goals
+ User iterface
+ Load music in via interface
+ Edit title, album, artist, etc.
+ Save edits
+
 """
