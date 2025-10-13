@@ -1,21 +1,26 @@
 import mutagen
 from mutagen.flac import FLAC as FLAC
 
-from client.app import app as app
+from front import app as app
+from front.view import View
+
+from back.song import Song
+from back.song_collection import SongCollection
+from back.backend import BackEnd
 
 
 def main():
     audio = FLAC("Z:/music/Fex/Subways of Your Mind.flac")
     for tag in audio:
-        print(tag)
+        pass
+        #print(tag)
 
     first_file = mutagen.File("Z:/music/Caspian/Dust and Disquiet/Aetenum Vale.flac")
-    print(hash(first_file))
-    print(first_file["artist"])
+    #print(first_file["artist"])
 
-    # preloading
-
-    # main event loop
+    #view stuff
+    view = View()
+    view.show()
     app.exec()
 
     # clean up
