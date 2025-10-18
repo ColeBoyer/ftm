@@ -1,7 +1,10 @@
 from PySide6.QtWidgets import QWidget, QLabel, QLineEdit, QGridLayout
 
+
 class SongWidget(QWidget):
-    def __init__(self, path: str, artist="Artist", album="Album", title="Title", track="0"):
+    def __init__(
+        self, path: str, artist="Artist", album="Album", title="Title", track="0"
+    ):
         super().__init__()
 
         self.path = path

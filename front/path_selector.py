@@ -1,9 +1,9 @@
-from PySide6.QtWidgets import QWidget, QFileDialog
+from PySide6.QtWidgets import QFileDialog
 
 from back.backend import BackEnd
 
-class PathSelector():
 
+class PathSelector:
     def __init__(self, fn_rebuild):
         self.filenames = []
 

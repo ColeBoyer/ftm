@@ -1,4 +1,10 @@
-from PySide6.QtWidgets import QWidget, QMainWindow, QPushButton, QVBoxLayout
+from PySide6.QtWidgets import (
+    QWidget,
+    QMainWindow,
+    QPushButton,
+    QVBoxLayout,
+    QScrollArea,
+)
 
 from front.song import SongWidget
 from front.collection import CollectionWidget
@@ -6,12 +12,12 @@ from front.path_selector import PathSelector
 
 from back.backend import BackEnd
 
-class View(QMainWindow):
 
+class View(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        #initialize internal state
+        # initialize internal state
 
         # select files
         self.path_selector = PathSelector(self.rebuild)
@@ -21,16 +27,20 @@ class View(QMainWindow):
         # collection
         track_list = [SongWidget(path="") for x in range(0, 10)]
         self.collection = CollectionWidget(song_widgets=track_list)
+        self.scroll_area = QScrollArea()
+        self.scroll_area.setWidget(self.collection)
 
         # save files
         self.save_files_button = QPushButton("Save FLAC files...")
-        self.save_files_button.clicked.connect(lambda: BackEnd.save_tracklist(self.collection.get_data()))
+        self.save_files_button.clicked.connect(
+            lambda: BackEnd.save_tracklist(self.collection.get_data())
+        )
 
         # construct container
         container = QWidget()
         container_layout = QVBoxLayout()
         container_layout.addWidget(self.select_files_button)
-        container_layout.addWidget(self.collection)
+        container_layout.addWidget(self.scroll_area)
         container_layout.addWidget(self.save_files_button)
         container.setLayout(container_layout)
 
@@ -39,23 +49,29 @@ class View(QMainWindow):
     def build_tracklist(self, tracklist=None):
         tracklist_widgets = []
         for track in tracklist:
-            song = SongWidget(track["path"], artist=track["artist"], album=track["album"], title=track["title"], track=track["tracknumber"])
+            song = SongWidget(
+                track["path"],
+                artist=track["artist"],
+                album=track["album"],
+                title=track["title"],
+                track=track["tracknumber"],
+            )
             tracklist_widgets.append(song)
 
-        collection = CollectionWidget(song_widgets = tracklist_widgets)
+        collection = CollectionWidget(song_widgets=tracklist_widgets)
         return collection
-
 
     def rebuild(self, tracklist=None):
         for track in tracklist:
             print(track)
 
-        #construct container
+        # construct container
         container = QWidget()
         container_layout = QVBoxLayout()
         container_layout.addWidget(self.select_files_button)
         self.collection = self.build_tracklist(tracklist=tracklist)
-        container_layout.addWidget(self.collection)
+        self.scroll_area.setWidget(self.collection)
+        container_layout.addWidget(self.scroll_area)
         container_layout.addWidget(self.save_files_button)
         container.setLayout(container_layout)
 

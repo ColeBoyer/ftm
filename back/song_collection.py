@@ -2,8 +2,8 @@ from back.song import Song
 
 type SongList = list[Song]
 
-class SongCollection():
 
+class SongCollection:
     def __init__(self, tracklist: SongList):
         pass
         self.tracklist = tracklist

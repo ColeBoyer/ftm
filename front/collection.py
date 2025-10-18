@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QWidget, QVBoxLayout
 
-from front.song import SongWidget
+
 
 class CollectionWidget(QWidget):
     def __init__(self, song_widgets=[]):
@@ -12,6 +12,8 @@ class CollectionWidget(QWidget):
 
         for song in self.songs:
             layout.addWidget(song)
+
+        layout.addStretch()
 
         self.setLayout(layout)
 

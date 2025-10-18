@@ -1,17 +1,10 @@
-import mutagen
 from mutagen.flac import FLAC as FLAC
 
-TAGS = [
-    "tracknumber",
-    "title",
-    "album",
-    "artist"
-]
+TAGS = ["tracknumber", "title", "album", "artist"]
 
-class Song():
 
+class Song:
     def __init__(self, path: str):
-        
         # load in FLAC file
         self.audio = FLAC(path)
         for tag in self.audio:
